@@ -1,0 +1,98 @@
+<html lang="pt-BR"><head><meta charset="utf-8"/>
+<title>Analise E-commerce 2020-2026</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+<!-- Tailwind JIT no browser (build standalone ja vendorizado pelo design system) -->
+<script src="design-system/assets/resource_3fa48481346f.js"></script>
+
+<!-- Fontes vendorizadas: helpers .font-geist / .font-geist-mono -->
+<link href="design-system/assets/css2_86e10c4bcbd4.css" rel="stylesheet"/>
+<style>.font-geist { font-family: 'Geist', sans-serif !important; }</style>
+<link href="design-system/assets/css2_62759cd015bd.css" rel="stylesheet"/>
+<style>.font-geist-mono { font-family: 'Geist Mono', monospace !important; }</style>
+
+<!-- Regra compartilhada que transforma --border-gradient em um anel de 1px -->
+<style id="border-gradient-shared-style">
+[style*="--border-gradient"]::before {
+content: "";
+position: absolute;
+inset: 0;
+padding: 1px;
+border-radius: var(--border-radius-before, inherit);
+-webkit-mask: linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+-webkit-mask-composite: xor;
+mask-composite: exclude;
+background: var(--border-gradient);
+pointer-events: none;
+}
+</style>
+
+<style>
+  /* As secoes de aba carregam display:grid do Tailwind, que vence a regra
+     [hidden]{display:none} do user-agent. Sem isto, todas as abas aparecem
+     empilhadas de uma vez. */
+  [hidden] { display: none !important; }
+  /* Numeros alinhados em colunas de tabela e eixos */
+  .tnum { font-variant-numeric: tabular-nums; }
+  /* Barra de rolagem discreta para tabelas largas */
+  .thin-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+  .thin-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); border-radius: 8px; }
+  .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+  /* Marcas de grafico: transicao suave no hover, sem animacao de entrada */
+  [data-tip] { transition: opacity .12s ease; cursor: default; }
+  [data-tip]:hover { opacity: .82; }
+  @media (prefers-reduced-motion: reduce) { [data-tip] { transition: none; } }
+</style>
+</head>
+
+<body class="min-h-screen bg-neutral-950 text-white antialiased font-geist">
+
+<!-- Fundo animado (componente do design system) -->
+<div class="fixed top-0 w-full h-screen -z-10 saturate-50" style="mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent)">
+  <div class="absolute w-full h-full left-0 top-0 -z-10" data-us-project="qpSlPSWA2bdkUAYztz8z"></div>
+  <script type="text/javascript">
+    !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();
+  </script>
+</div>
+
+<div class="min-h-screen flex flex-col">
+  <main class="flex-1">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+      <!-- Cabecalho -->
+      <header class="mt-6 mb-8">
+        <p class="text-xs font-medium uppercase tracking-[0.14em] text-cyan-400">Analise de e-commerce</p>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight">Onde o dado sustenta uma decisao</h1>
+        <p class="mt-3 max-w-3xl text-[15px] leading-relaxed text-neutral-400">
+          <span id="hdr-resumo">25.000 pedidos</span> entre
+          <span id="hdr-periodo" class="tnum">2020 e 2026</span>.
+          Receita oficial = pedidos <span class="text-neutral-200">Delivered</span>, a definicao que reconcilia com
+          <span class="font-geist-mono text-[13px] text-neutral-300">monthly_revenue.csv</span> nos 75 meses.
+        </p>
+      </header>
+
+      <!-- Navegacao entre abas -->
+      <nav id="tabs" class="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Secoes do dashboard"></nav>
+
+      <!-- Conteudo -->
+      <section id="aba-executivo" data-panel class="grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-4"></section>
+      <section id="aba-receita"   data-panel hidden class="grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-4"></section>
+      <section id="aba-produto"   data-panel hidden class="grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-4"></section>
+      <section id="aba-cliente"   data-panel hidden class="grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-4"></section>
+      <section id="aba-operacoes" data-panel hidden class="grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-4"></section>
+
+      <!-- Metodologia -->
+      <footer id="metodologia" class="mt-10 mb-16"></footer>
+
+    </div>
+  </main>
+</div>
+
+<!-- Tooltip global dos graficos -->
+<div id="tip" role="status" aria-live="polite" class="pointer-events-none fixed z-50 hidden rounded-xl border border-white/15 bg-neutral-900/95 px-3 py-2 text-[13px] leading-snug shadow-xl backdrop-blur-sm"></div>
+
+<script src="data/icons.js"></script>
+<script src="data/dashboard_data.js"></script>
+<script src="app.js"></script>
+</body></html>
